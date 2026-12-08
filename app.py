@@ -70,10 +70,26 @@ if file is not None:
 
     st.bar_chart(activity)
 
-    st.subheader("Customer Data Preview")
+  st.subheader("Customer Data Preview")
 
-    st.dataframe(df.head(20))
+safe_columns = [
+    "CreditScore",
+    "Geography",
+    "Gender",
+    "Age",
+    "Tenure",
+    "Balance",
+    "NumOfProducts",
+    "HasCrCard",
+    "IsActiveMember",
+    "EstimatedSalary",
+    "Exited",
+    "Age_Group"
+]
 
+st.dataframe(df[safe_columns].head(20))
+
+    
     st.success("Customer churn analysis completed!")
 
 else:
