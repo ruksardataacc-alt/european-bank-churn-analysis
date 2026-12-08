@@ -70,7 +70,7 @@ if file is not None:
 
     st.bar_chart(activity)
 
-  st.subheader("Customer Data Preview")
+    st.subheader("Customer Data Preview")
 
 safe_columns = [
     "CreditScore",
