@@ -24,7 +24,7 @@ if file is not None:
     total = len(df)
     churned = int(df["Exited"].sum())
     retained = total - churned
-    churn_rate = churned / total * 100
+    churn_rate = churned / total * 100 if total > 0 else 0
 
     st.subheader("Customer Overview")
 
@@ -49,47 +49,42 @@ if file is not None:
     st.subheader("Churn Analysis by Geography")
 
     geo = df.groupby("Geography")["Exited"].mean() * 100
-
     st.bar_chart(geo)
 
     st.subheader("Churn Analysis by Gender")
 
     gender = df.groupby("Gender")["Exited"].mean() * 100
-
     st.bar_chart(gender)
 
     st.subheader("Churn Analysis by Age Group")
 
     age = df.groupby("Age_Group")["Exited"].mean() * 100
-
     st.bar_chart(age)
 
     st.subheader("Churn Analysis by Activity")
 
     activity = df.groupby("IsActiveMember")["Exited"].mean() * 100
-
     st.bar_chart(activity)
 
     st.subheader("Customer Data Preview")
 
-safe_columns = [
-    "CreditScore",
-    "Geography",
-    "Gender",
-    "Age",
-    "Tenure",
-    "Balance",
-    "NumOfProducts",
-    "HasCrCard",
-    "IsActiveMember",
-    "EstimatedSalary",
-    "Exited",
-    "Age_Group"
-]
+    safe_columns = [
+        "CreditScore",
+        "Geography",
+        "Gender",
+        "Age",
+        "Tenure",
+        "Balance",
+        "NumOfProducts",
+        "HasCrCard",
+        "IsActiveMember",
+        "EstimatedSalary",
+        "Exited",
+        "Age_Group"
+    ]
 
-st.dataframe(df[safe_columns].head(20))
+    st.dataframe(df[safe_columns].head(20))
 
-    
     st.success("Customer churn analysis completed!")
 
 else:
